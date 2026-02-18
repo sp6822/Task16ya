@@ -8,6 +8,7 @@ import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 import java.util.ArrayList;
+
 public class CostumeAdapter extends BaseAdapter {
     Context context;
     ArrayList<Costume> costumes;
@@ -20,13 +21,19 @@ public class CostumeAdapter extends BaseAdapter {
     }
 
     @Override
-    public int getCount() { return costumes.size(); }
+    public int getCount() {
+        return costumes.size();
+    }
 
     @Override
-    public Object getItem(int i) { return costumes.get(i); }
+    public Object getItem(int i) {
+        return costumes.get(i);
+    }
 
     @Override
-    public long getItemId(int i) { return i; }
+    public long getItemId(int i) {
+        return i;
+    }
 
     @Override
     public View getView(int i, View view, ViewGroup viewGroup) {
@@ -38,7 +45,7 @@ public class CostumeAdapter extends BaseAdapter {
 
         Costume current = costumes.get(i);
         img.setImageResource(current.image);
-        name.setText(current.name + " (רמה: " + current.level + ")");
+        name.setText(current.name + " (" + current.level + ")");
         cat.setText(current.category);
 
         return view;
